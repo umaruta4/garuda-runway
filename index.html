@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garuda Indonesia - The Airline of Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        garuda: {
+                            blue: '#1e3a5f',
+                            gold: '#c9a227',
+                            dark: '#0f172a',
+                            light: '#f8f9fa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .runway-container {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 40%, #f5f5f5 40%, #333 41%, #555 42%, #333 100%);
+            height: 100vh;
+        }
+        
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.8;
+            animation: float linear infinite;
+        }
+        
+        .cloud::before {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+        
+        .cloud1 { width: 100px; height: 40px; top: 10%; animation-duration: 20s; }
+        .cloud1::before { width: 50px; height: 50px; top: -25px; left: 10px; }
+        
+        .cloud2 { width: 80px; height: 35px; top: 20%; animation-duration: 25s; animation-delay: -5s; }
+        .cloud2::before { width: 60px; height: 40px; top: -20px; right: 15px; }
+        
+        .cloud3 { width: 120px; height: 45px; top: 15%; animation-duration: 30s; animation-delay: -10s; }
+        .cloud3::before { width: 70px; height: 55px; top: -30px; left: 20px; }
+        
+        @keyframes float {
+            from { transform: translateX(-200px); }
+            to { transform: translateX(calc(100vw + 200px)); }
+        }
+        
+        .airplane {
+            position: absolute;
+            font-size: 80px;
+            animation: land 8s ease-in-out infinite;
+            z-index: 10;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+        
+        @keyframes land {
+            0% {
+                transform: translate(-200px, -100px) rotate(-5deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            40% {
+                transform: translate(30vw, 50px) rotate(0deg);
+            }
+            70% {
+                transform: translate(60vw, 80px) rotate(2deg);
+            }
+            100% {
+                transform: translate(calc(100vw + 200px), 100px) rotate(0deg);
+                opacity: 1;
+            }
+        }
+        
+        .runway-line {
+            position: absolute;
+            bottom: 20%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                white 0px,
+                white 40px,
+                transparent 40px,
+                transparent 80px
+            );
+            animation: moveRunway 0.5s linear infinite;
+        }
+        
+        @keyframes moveRunway {
+            from { transform: translateX(0); }
+            to { transform: translateX(-80px); }
+        }
+        
+        .garuda-logo {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .destination-card {
+            transition: all 0.3s ease;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .gold-shimmer {
+            background: linear-gradient(90deg, #c9a227, #f0d878, #c9a227);
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+        
+        .plane-trail {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to left, transparent, rgba(255,255,255,0.5));
+            animation: trail 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <div class="garuda-logo text-4xl">🦅</div>
+                    <div>
+                        <h1 class="font-serif text-2xl font-bold text-garuda-blue">GARUDA</h1>
+                        <p class="text-xs text-garuda-gold tracking-widest">INDONESIA</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-garuda-blue transition font-medium">Beranda</a>
+                    <a href="#book" class="text-gray-700 hover:text-garuda-blue transition font-medium">Pesan</a>
+                    <a href="#destinations" class="text-gray-700 hover:text-garuda-blue transition font-medium">Destinasi</a>
+                    <a href="#experience" class="text-gray-700 hover:text-garuda-blue transition font-medium">Pengalaman</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-garuda-blue hover:text-garuda-gold transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </button>
+                    <button class="bg-garuda-blue text-white px-6 py-2 rounded-full hover:bg-garuda-gold transition font-medium">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Runway Animation -->
+    <section id="home" class="runway-container flex items-center justify-center">
+        <!-- Clouds -->
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        
+        <!-- Airplane -->
+        <div class="airplane">✈️</div>
+        
+        <!-- Runway -->
+        <div class="runway-line"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-20 text-center px-4" style="margin-top: -30vh;">
+            <div class="inline-block mb-6 px-4 py-2 bg-white/90 rounded-full backdrop-blur-sm">
+                <span class="text-garuda-gold font-semibold tracking-wider text-sm">✈️ SELAMAT DATANG DI GARUDA INDONESIA</span>
+            </div>
+            <h2 class="font-serif text-5xl md:text-7xl font-bold text-garuda-blue mb-6 drop-shadow-lg">
+                Terbang Bersama<br>
+                <span class="gold-shimmer">Kebanggaan Indonesia</span>
+            </h2>
+            <p class="text-gray-700 text-lg md:text-xl max-w-2xl mx-auto mb-8 bg-white/80 p-4 rounded-2xl backdrop-blur-sm">
+                Pengalaman terbang premium dengan layanan bertaraf dunia. 
+                Dari Jakarta hingga destinasi impian Anda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#book" class="bg-garuda-blue text-white px-8 py-4 rounded-full hover:bg-garuda-gold transition font-semibold text-lg shadow-lg">
+                    Pesan Tiket
+                </a>
+                <a href="#destinations" class="bg-white text-garuda-blue px-8 py-4 rounded-full hover:bg-gray-100 transition font-semibold text-lg shadow-lg border-2 border-garuda-blue">
+                    Jelajahi
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-garuda-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="book" class="py-20 bg-white -mt-20 relative z-30 rounded-t-3xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 -mt-32 border border-gray-100">
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button class="flex-1 bg-garuda-blue text-white py-3 rounded-full font-medium">✈️ Sekali Jalan</button>
+                    <button class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-full font-medium hover:bg-gray-200 transition">↔️ Pulang Pergi</button>
+                    <button class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-full font-medium hover:bg-gray-200 transition">🔄 Multi Kota</button>
+                </div>
+                
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="space-y-2">
+                        <label class="text-sm text-gray-500 font-medium">Dari</label>
+                        <div class="flex items-center bg-gray-50 rounded-xl p-4 border-2 border-transparent hover:border-garuda-gold transition">
+                            <span class="text-2xl mr-3">🛫</span>
+                            <div>
+                                <div class="font-bold text-lg">Jakarta (CGK)</div>
+                                <div class="text-sm text-gray-500">Soekarno-Hatta</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-sm text-gray-500 font-medium">Ke</label>
+                        <div class="flex items-center bg-gray-50 rounded-xl p-4 border-2 border-transparent hover:border-garuda-gold transition">
+                            <span class="text-2xl mr-3">🛬</span>
+                            <div>
+                                <div class="font-bold text-lg">Bali (DPS)</div>
+                                <div class="text-sm text-gray-500">Ngurah Rai</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-sm text-gray-500 font-medium">Tanggal</label>
+                        <div class="flex items-center bg-gray-50 rounded-xl p-4 border-2 border-transparent hover:border-garuda-gold transition">
+                            <span class="text-2xl mr-3">📅</span>
+                            <div>
+                                <div class="font-bold text-lg">29 Mei 2026</div>
+                                <div class="text-sm text-gray-500">Kamis</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-sm text-gray-500 font-medium">Penumpang</label>
+                        <div class="flex items-center bg-gray-50 rounded-xl p-4 border-2 border-transparent hover:border-garuda-gold transition">
+                            <span class="text-2xl mr-3">👥</span>
+                            <div>
+                                <div class="font-bold text-lg">1 Dewasa</div>
+                                <div class="text-sm text-gray-500">Ekonomi</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="w-full mt-6 bg-garuda-gold text-white py-4 rounded-full font-bold text-lg hover:bg-yellow-600 transition shadow-lg">
+                    🔍 Cari Penerbangan
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 bg-garuda-blue text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-garuda-gold">90+</div>
+                    <div class="mt-2 text-gray-300">Destinasi</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-garuda-gold">200+</div>
+                    <div class="mt-2 text-gray-300">Pesawat</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-garuda-gold">5★</div>
+                    <div class="mt-2 text-gray-300">Bintang Skytrax</div>
+                </div>
+                <div>
+                    <div class="text-4xl md:text-5xl font-bold text-garuda-gold">74</div>
+                    <div class="mt-2 text-gray-300">Tahun Melayani</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-garuda-gold font-semibold tracking-wider uppercase">Jelajahi</span>
+                <h3 class="font-serif text-4xl md:text-5xl font-bold text-garuda-blue mt-4">Destinasi Populer</h3>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Dari keindahan alam hingga keramaian kota, temukan destinasi impian Anda</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&h=400&fit=crop" alt="Bali" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-garuda-blue">
+                            Mulai Rp 1.2jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-garuda-blue">Bali</h4>
+                        <p class="mt-2 text-gray-600">Pulau Dewata dengan pantai, budaya, dan kehidupan malam yang memukau.</p>
+                        <button class="mt-4 text-garuda-gold font-semibold hover:text-garuda-blue transition">Lihat Jadwal →</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=600&h=400&fit=crop" alt="Singapore" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-garuda-blue">
+                            Mulai Rp 1.5jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-garuda-blue">Singapura</h4>
+                        <p class="mt-2 text-gray-600">Kota modern dengan Marina Bay, Gardens by the Bay, dan kuliner kelas dunia.</p>
+                        <button class="mt-4 text-garuda-gold font-semibold hover:text-garuda-blue transition">Lihat Jadwal →</button>
+                    </div>
+                </div>
+                
+                <div class="destination-card bg-white rounded-3xl overflow-hidden shadow-lg">
+                    <div class="relative h-64">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&h=400&fit=crop" alt="Tokyo" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-garuda-blue">
+                            Mulai Rp 3.2jt
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-serif text-2xl font-bold text-garuda-blue">Tokyo</h4>
+                        <p class="mt-2 text-gray-600">Kota futuristik dengan tradisi Jepang, anime, sushi, dan teknologi canggih.</p>
+                        <button class="mt-4 text-garuda-gold font-semibold hover:text-garuda-blue transition">Lihat Jadwal →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-garuda-gold font-semibold tracking-wider uppercase">Pengalaman</span>
+                    <h3 class="font-serif text-4xl md:text-5xl font-bold text-garuda-blue mt-4">Kelas Premium</h3>
+                    <p class="mt-6 text-gray-600 text-lg leading-relaxed">
+                        Nikmati kenyamanan kelas bisnis dan first class dengan kursi yang bisa rebah penuh, 
+                        makanan gourmet karya chef terkenal, dan layanan pramugari terbaik dunia.
+                    </p>
+                    
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-garuda-gold/10 rounded-full flex items-center justify-center text-2xl">🍽️</div>
+                            <div>
+                                <h5 class="font-bold text-garuda-blue">Makanan Gourmet</h5>
+                                <p class="text-sm text-gray-500">Karya chef internasional</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-garuda-gold/10 rounded-full flex items-center justify-center text-2xl">🛋️</div>
+                            <div>
+                                <h5 class="font-bold text-garuda-blue">Kursi Flat Bed</h5>
+                                <p class="text-sm text-gray-500">Tidur nyaman di udara</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-garuda-gold/10 rounded-full flex items-center justify-center text-2xl">🎬</div>
+                            <div>
+                                <h5 class="font-bold text-garuda-blue">Hiburan Pribadi</h5>
+                                <p class="text-sm text-gray-500">Ratusan film & musik</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-garuda-gold/20 rounded-3xl transform rotate-3"></div>
+                    <img src="https://images.unsplash.com/photo-1540339832862-474599807836?w=800&h=600&fit=crop" 
+                         alt="Premium Class" 
+                         class="relative rounded-3xl shadow-2xl w-full">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-garuda-dark text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <span class="text-4xl">🦅</span>
+                        <div>
+                            <h4 class="font-serif text-xl font-bold">GARUDA</h4>
+                            <p class="text-xs text-garuda-gold tracking-widest">INDONESIA</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">Kebanggaan Indonesia di udara dunia sejak 1952.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Perusahaan</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-garuda-gold transition">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-garuda-gold transition">Karir</a></li>
+                        <li><a href="#" class="hover:text-garuda-gold transition">Berita</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Bantuan</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-garuda-gold transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-garuda-gold transition">Kebijakan</a></li>
+                        <li><a href="#" class="hover:text-garuda-gold transition">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-4">Ikuti Kami</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-garuda-gold transition">
+                            <span class="text-xl">📘</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-garuda-gold transition">
+                            <span class="text-xl">📸</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-garuda-gold transition">
+                            <span class="text-xl">🐦</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>© 2024 Garuda Indonesia. All rights reserved. | Because you matter.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
